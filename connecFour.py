@@ -1,11 +1,18 @@
 #Jesse A. Jones
-#Version: 2026-10-11.1
+#Version: 2026-12-10.8
 
 import random
 from time import sleep
 from tkinter import *
-from playsound import playsound
 from pathlib import Path
+import pygame as pg
+
+pg.init()
+pg.mixer.init()
+
+def playsound(file):
+    pg.mixer.music.load(file)
+    pg.mixer.music.play()
 
 #This class works with the player class and manages 
 #   tkinter stuff to run a GUI game of Connect Four.
@@ -130,28 +137,28 @@ class Connect4(object):
     #Plays sound of chip hitting falling into place.
     def chipSound(self):
         if self.soundsAllowed:
-            playsound(self.base + "/connectFourSoundEffects/chipDrop.wav", False)
+            playsound(self.base + "/connectFourSoundEffects/chipDrop.wav")
 
     #Plays sound of player winning game.
     def winningSound(self):
         if self.soundsAllowed:
-            playsound(self.base + "/connectFourSoundEffects/playerWin.wav", False)
+            playsound(self.base + "/connectFourSoundEffects/playerWin.wav")
 
     #Plays sound of AI winning game.
     def loosingSound(self):
         if self.soundsAllowed:
-            playsound(self.base + "/connectFourSoundEffects/aiWin.wav", False)
+            playsound(self.base + "/connectFourSoundEffects/aiWin.wav")
 
     #Plays if stalemate occurs.
     def stalemateSound(self):
         if self.soundsAllowed:
-            playsound(self.base + "/connectFourSoundEffects/stalemate.wav", False)
+            playsound(self.base + "/connectFourSoundEffects/stalemate.wav")
 
     #Plays a clip of my dumb voice saying "Click" which is pretty 
     #   much used to confirm if the sound is enabled or not.
     def clickSound(self):
         if self.soundsAllowed:
-            playsound(self.base + "/connectFourSoundEffects/click.wav", block=False)
+            playsound(self.base + "/connectFourSoundEffects/click.wav")
 
     #This is called if the sound on button is pressed.
     #   Enables sound and plays the confirmation sound.

@@ -1,10 +1,17 @@
 #Jesse A. Jones
-#Version: 2026-10-11.2 
+#Version: 2026-12-10.8 
 
 import random
 from tkinter import *
-from playsound import playsound
 from pathlib import Path
+import pygame as pg
+
+pg.init()
+pg.mixer.init()
+
+def playsound(file):
+    pg.mixer.music.load(file)
+    pg.mixer.music.play()
 
 #This class displays a magic eight ball 
 #   that randomly displays answers to a user's verbal or mental questions.
@@ -58,13 +65,13 @@ class EightBall(object):
     #Plays click sound for certain things.
     def clickSound(self):
         if self.soundsAllowed:
-            playsound(self.base + "/magicEightBallSounds/click.wav", False)
+            playsound(self.base + "/magicEightBallSounds/click.wav")
 
     #Plays an appropriate magic eight ball sound based on the input number.
     def ballSounds(self, num):
         if self.soundsAllowed:
             if 0 < num < 21:
-                playsound(f"{self.base}/magicEightBallSounds/{num}.wav", False)
+                playsound(f"{self.base}/magicEightBallSounds/{num}.wav")
 
     #Turns sound on when called.
     def soundOn(self):
